@@ -31,12 +31,12 @@ PresidentialPardonForm::~PresidentialPardonForm()
     std::cout<< "PresidentialPardonForm: Destructor is called!\n";
 }
 
-void ShrubberyCreationForm::Execute(const Bureaucrat& executor) const
+void PresidentialPardonForm::Execute(const Bureaucrat& executor) const
 {
     if(!getIsSign())
-        throw this->CheckExeption();
-    if(getGrade() > getGTexe())
-        throw this->GradeTooLowException();
+        throw NotSignedException();
+    if(executor.getGrade() > getGTexe())
+        throw GradeTooLowException();
     else
-        std::cout << target << "has been pardoned by Zaphod Beeblebrox" <<std::endl;
+        std::cout << target << " has been pardoned by Zaphod Beeblebrox " <<std::endl;
 }

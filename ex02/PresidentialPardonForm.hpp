@@ -6,7 +6,7 @@
 
 
 
-class PresidentialPardonForm{
+class PresidentialPardonForm : public AForm{
     private :
         std::string target;
     public : 

@@ -36,8 +36,7 @@ class Bureaucrat{
             public :
                 const char* what() const throw();
         };
-        void signForm(Form& form);
-        void executeForm(AForm const & form) const;
+        void signForm(const Form& form);
 };
 
 std::ostream& operator<<(std::ostream& os, const Bureaucrat& obj);

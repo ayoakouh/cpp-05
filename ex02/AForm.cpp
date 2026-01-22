@@ -1,6 +1,6 @@
 #include "AForm.hpp"
 
-AForm::AForm() : _name("default"), IsSign(false), GradTsign(149), GradTexe(149)
+AForm::AForm() : _name("default"), IsSign(false), GradTsign(149), GradTexe(149) 
 {
     std::cout<< "AForm: Default Constructor is called !\n";
 };
@@ -31,12 +31,16 @@ AForm::~AForm()
 
 const char* AForm::GradeTooHighException::what() const throw()
 {
-    return "Error High Grid !";
+    return "Error High Grade !";
 }
 
 const char* AForm::GradeTooLowException::what() const throw()
 {
-    return "Error low Grid !";
+    return "Error low Grade !";
+}
+const char* AForm::NotSignedException::what() const throw()
+{
+    return "Aform is not signed !";
 }
 
 const std::string AForm::getName() const

@@ -12,7 +12,7 @@ class AForm{
         bool IsSign;
         const int GradTsign;
         const int GradTexe;
-        const std::string _target;
+        // const std::string _target;
     public : 
         AForm();
         AForm(std::string name, int GradTexe, int GradTsign);
@@ -23,14 +23,15 @@ class AForm{
         class GradeTooHighException  : public std::exception {
             const char* what() const throw();
         };
+
         class GradeTooLowException  : public std::exception {
             const char* what() const throw();
         };
 
-
-        class CheckExeption : public std::exception {
+        class NotSignedException : public std::exception {
             const char* what() const throw();
         };
+
         const std::string getName() const;
         bool getIsSign() const ;
         int getGTsign() const;

@@ -77,12 +77,12 @@ const char* Bureaucrat::GradeTooLowException::what() const throw()
     return "Error Low Grid !";
 }
 
-void Bureaucrat::signForm(AForm& form)
+void Bureaucrat::signForm(AForm& form) 
 {
     try
     {
         form.beSigned(*this);
-        std::cout<<this->getName() << "signed" <<
+        std::cout<<this->getName() << " signed " <<
             form.getName()<<std::endl;
     }
     catch(const std::exception& e)
@@ -90,5 +90,20 @@ void Bureaucrat::signForm(AForm& form)
         std::cout<<this->getName() << " couldn’t sign " <<
         form.getName() << " because " << e.what()
             <<std::endl;
+    }
+}
+
+
+void Bureaucrat::executeForm(AForm const& form) const
+{
+    try
+    {
+        form.Execute(*this);
+        std::cout << this->getName() << " executed " << form.getName()<<std::endl;
+    }
+    catch(const std::exception& e) 
+    {
+        std::cout<< this->getName()<< " couldn’t execute " << form.getName()
+            << " because " << e.what() << std::endl;
     }
 }

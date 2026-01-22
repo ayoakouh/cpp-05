@@ -31,12 +31,12 @@ Form::~Form()
 
 const char* Form::GradeTooHighException::what() const throw()
 {
-    return "Error High Grid !";
+    return "Error High Grade !";
 }
 
 const char* Form::GradeTooLowException::what() const throw()
 {
-    return "Error low Grid !";
+    return "Error low Grade !";
 }
 
 const std::string Form::getName() const
