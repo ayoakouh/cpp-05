@@ -2,7 +2,7 @@ CPP = c++
 NAME = a.out
 
 FLAGS = -Wall -Wextra -Werror -std=c++98 -MMD
-SRC = main.cpp Bureaucrat.cpp AForm.cpp
+SRC = main.cpp Bureaucrat.cpp Form.cpp
 OBJ = $(SRC:.cpp=.o)
 DEPS = ${OBJ:.o=.d}
 

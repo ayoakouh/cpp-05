@@ -70,9 +70,9 @@ std::ostream& operator<<(std::ostream& os, const Bureaucrat& obj)
 }
 const char* Bureaucrat::GradeTooHighException::what() const throw()
 {
-    return "Eroor High Grade !";
+    return "Grad is too High !";
 }
 const char* Bureaucrat::GradeTooLowException::what() const throw()
 {
-    return "Eroor Low Grade !";
+    return "Grad is too low !";
 }

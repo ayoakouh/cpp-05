@@ -31,11 +31,6 @@ ShrubberyCreationForm::~ShrubberyCreationForm()
     std::cout<< "ShrubberyCreationForm: Destructor is called!\n";
 }
 
-// const char* ShrubberyCreationForm::NotSignedException::what() const throw()
-// {
-//     return "error of grad excuture";
-// }
-
 void ShrubberyCreationForm::Execute(const Bureaucrat& executor) const
 {
     if(!getIsSign())

@@ -1,28 +1,20 @@
 #include "Bureaucrat.hpp"
 #include "Form.hpp"
-#include <iostream>
 
 int main()
 {
     try
     {
-        Bureaucrat alice(150, "alice");      // high rank
-        Bureaucrat bob(20, "bob");         // low rank
-
-        Form taxForm("TaxForm", 50, 25);
-
-        std::cout << "---- Signing attempts ----" << std::endl;
-
-        bob.signForm(taxForm);    // should fail
-        alice.signForm(taxForm);  // should succeed
-
-        std::cout << "---- Final state ----" << std::endl;
-        std::cout << taxForm << std::endl;
+        Bureaucrat ayoub(150, "ayo");
+        Bureaucrat ayoakouh(20, "akouh");
+        Form taxForm("taxform", 50 , 25);
+        std::cout<< "---------------------\n";
+        ayoub.signForm(taxForm);
+        ayoakouh.signForm(taxForm);
     }
     catch (std::exception& e)
     {
-        std::cout << "Exception: " << e.what() << std::endl;
+        std::cout<< "Exception: " << e.what() <<std::endl;
     }
-
     return 0;
 }
