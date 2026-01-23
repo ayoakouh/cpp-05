@@ -90,6 +90,7 @@ void Bureaucrat::signForm(AForm& form)
         std::cout<<this->getName() << " couldn’t sign " <<
         form.getName() << " because " << e.what()
             <<std::endl;
+        throw ;
     }
 }
 
@@ -105,5 +106,6 @@ void Bureaucrat::executeForm(AForm const& form) const
     {
         std::cout<< this->getName()<< " couldn’t execute " << form.getName()
             << " because " << e.what() << std::endl;
+            throw ;
     }
 }

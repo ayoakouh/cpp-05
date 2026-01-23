@@ -40,7 +40,7 @@ const char* AForm::GradeTooLowException::what() const throw()
 }
 const char* AForm::NotSignedException::what() const throw()
 {
-    return "Aform is not signed !";
+    return "this form is not signed !";
 }
 
 const std::string AForm::getName() const

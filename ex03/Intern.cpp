@@ -22,17 +22,30 @@ Intern::~Intern()
 {
     std::cout<<"Intern: Destructor is called !\n";
 }
+const char *Intern::ErrorMesg::what() const throw()
+{
+    return "invalide Form";
+}
 
 
 AForm* Intern::makeForm(const std::string name, const std::string target)
 {
+    int helper = -1;
     if(name == "PresidentialPardonForm")
-        return new PresidentialPardonForm(target);
+        helper = 0;
     if(name == "RobotomyRequestForm")
-        return new RobotomyRequestForm(target);
+        helper = 1;
     if(name == "ShrubberyCreationForm")
-        return new ShrubberyCreationForm(target);
-    else
-        std::cout<< "name is not valide !" <<std::endl;
-    return NULL;
+        helper = 2;
+    switch (helper)
+    {
+        case 0:
+            return new RobotomyRequestForm(target);
+        case 1:
+            return new PresidentialPardonForm(target);
+        case 2:
+            return new ShrubberyCreationForm(target);
+        default:
+            throw ErrorMesg();
+    }
 }

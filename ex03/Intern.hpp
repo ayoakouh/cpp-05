@@ -16,6 +16,9 @@ class Intern {
         Intern& operator=(const Intern& other);
         ~Intern();
         AForm* makeForm(const std::string name, const std::string target);
+        class ErrorMesg : public std::exception {
+            const char *what() const throw();
+        };
 };
 
 #endif

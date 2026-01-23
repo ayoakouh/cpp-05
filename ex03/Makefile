@@ -1,15 +1,23 @@
 CPP = c++
-NAME = Bureaucrat
+NAME = a.out
 
-FLAGS = -g3 -fsanitize=address -Wall -Wextra -Werror -std=c++98
+FLAGS = -Wall -Wextra -Werror -std=c++98 -MMD
 SRC = main.cpp Bureaucrat.cpp AForm.cpp PresidentialPardonForm.cpp RobotomyRequestForm.cpp ShrubberyCreationForm.cpp Intern.cpp
 OBJ = $(SRC:.cpp=.o)
+DEPS = ${OBJ:.o=.d}
+
 $(NAME): $(OBJ)
 	$(CPP) $(FLAGS) $(OBJ) -o $(NAME)
-%.o: %.cpp Bureaucrat.hpp AForm.hpp
+
+%.o: %.cpp
 	$(CPP) $(FLAGS) -c $< -o $@
+
 clean:
-	rm -f $(OBJ)
+	rm -f $(OBJ) $(DEPS)
+
 fclean: clean
 	rm -f $(NAME)
-re: fclean $(OBJ)
+
+re: fclean $(NAME)
+
+-include $(DEPS)

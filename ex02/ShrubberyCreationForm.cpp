@@ -47,7 +47,7 @@ void ShrubberyCreationForm::Execute(const Bureaucrat& executor) const
         std::string FileName = target + "_shrubbery";
         std::ofstream file(FileName.c_str());
         if(!file.is_open())
-            throw std::runtime_error("Failed to open File;");
+            throw std::runtime_error("Failed to open File");
     file <<" ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠒⠉⠉⠉⢢⠤⠤⡀⢀⣀⣀⠀⡠⠖⠋⠉⠉⠒⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀          "<< std::endl;
     file <<" ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣄⠀⠀⠀⠀⠀⠀⢀⠎⠀⠀⠀⠙⠄⠀⠀⠀⠀⠀⠈⡇⣀⡀⠀⠀⠀⠀⠀           "<< std::endl;
     file <<" ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠤⠐⠠⠄⡀⠀⠀⠀⢀⠄⠈⠆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠈⡇⠀⠀⠀⠀           "<< std::endl;

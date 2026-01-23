@@ -7,6 +7,7 @@
 
 int main()
 {
+    try {
     std::cout << "========== CREATE BUREAUCRATS ==========" << std::endl;
     Bureaucrat boss(1, "Boss");
     Bureaucrat mid(70, "Mid");
@@ -18,6 +19,7 @@ int main()
     PresidentialPardonForm pardon("Arthur Dent");
 
     std::cout << "\n========== EXECUTE NOT SIGNED ==========" << std::endl;
+    boss.signForm(shrub);
     boss.executeForm(shrub);
 
     std::cout << "\n========== SIGN & EXECUTE (SUCCESS) ==========" << std::endl;
@@ -37,6 +39,11 @@ int main()
     boss.signForm(pardon);
     boss.executeForm(pardon);
 
+    }
+    catch (std::exception& e)
+    {
+        std::cout << "Exption: " << e.what() << std::endl;
+    }
     std::cout << "\n========== END TEST ==========" << std::endl;
     return 0;
 }

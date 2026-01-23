@@ -70,7 +70,6 @@ std::ostream& operator<<(std::ostream& os, const AForm& obj)
 
 void AForm::beSigned(Bureaucrat& a)
 {
-    std::cout<<">>>>>>>" <<GradTsign<<std::endl;
     if(a.getGrade() > GradTsign)
         throw GradeTooLowException();
     IsSign = true ;
