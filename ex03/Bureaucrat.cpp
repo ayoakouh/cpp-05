@@ -70,11 +70,11 @@ std::ostream& operator<<(std::ostream& os, const Bureaucrat& obj)
 }
 const char* Bureaucrat::GradeTooHighException::what() const throw()
 {
-    return "Error High Grid !";
+    return "Grad is too High !";
 }
 const char* Bureaucrat::GradeTooLowException::what() const throw()
 {
-    return "Error Low Grid !";
+    return "Grad is too low !";
 }
 
 void Bureaucrat::signForm(AForm& form) 

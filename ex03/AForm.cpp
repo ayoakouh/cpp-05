@@ -31,12 +31,12 @@ AForm::~AForm()
 
 const char* AForm::GradeTooHighException::what() const throw()
 {
-    return "Error High Grade !";
+    return "Grad is too High !";
 }
 
 const char* AForm::GradeTooLowException::what() const throw()
 {
-    return "Error low Grade !";
+    return "Grad is too low !";
 }
 const char* AForm::NotSignedException::what() const throw()
 {

@@ -24,7 +24,7 @@ int main()
         Intern someRandomIntern;
 
         std::cout << "\n========== INTERN CREATE FORMS ==========" << std::endl;
-        AForm* shrub = someRandomIntern.makeForm("ShrubberyCssreationForm", "Home");
+        AForm* shrub = someRandomIntern.makeForm("ShrubberyCreationForm", "Home");
         // AForm* robo  = someRandomIntern.makeForm("robotomy request", "Bender");
         // AForm* pardon = someRandomIntern.makeForm("presidential pardon", "Arthur Dent");
 

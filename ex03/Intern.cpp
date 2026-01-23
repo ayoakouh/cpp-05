@@ -30,13 +30,20 @@ const char *Intern::ErrorMesg::what() const throw()
 
 AForm* Intern::makeForm(const std::string name, const std::string target)
 {
+    std::string Forms[3] = {
+        "PresidentialPardonForm",
+        "RobotomyRequestForm",
+        "ShrubberyCreationForm"
+    };
     int helper = -1;
-    if(name == "PresidentialPardonForm")
-        helper = 0;
-    if(name == "RobotomyRequestForm")
-        helper = 1;
-    if(name == "ShrubberyCreationForm")
-        helper = 2;
+    for(int  i = 0; i < 3; i++)
+    {
+        if(Forms[i] == name)
+        {
+            helper = i;
+            break ;
+        }
+    }
     switch (helper)
     {
         case 0:
