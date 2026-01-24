@@ -3,48 +3,70 @@
 #include "RobotomyRequestForm.hpp"
 #include "PresidentialPardonForm.hpp"
 #include "AForm.hpp"
-#include <iostream>
 
 int main()
 {
-    try {
-    std::cout << "========== CREATE BUREAUCRATS ==========" << std::endl;
-    Bureaucrat boss(1, "Boss");
-    Bureaucrat mid(70, "Mid");
-    Bureaucrat low(150, "Low");
+    try{
+        Bureaucrat ayoub(155, "ayoub");
+        Bureaucrat ayoakouh(70, "ayoakouh");
+        Bureaucrat low(150, "Low");
 
-    std::cout << "\n========== CREATE FORMS ==========" << std::endl;
-    ShrubberyCreationForm shrub("home");
-    RobotomyRequestForm robo("Bender");
-    PresidentialPardonForm pardon("Arthur Dent");
+        ShrubberyCreationForm Shrubbery("home");
+        RobotomyRequestForm Robo("ROBO");
+        PresidentialPardonForm Pardon("pardon");
 
-    std::cout << "\n========== EXECUTE NOT SIGNED ==========" << std::endl;
-    boss.signForm(shrub);
-    boss.executeForm(shrub);
+        std::cout << "--------EXECUTE NOT SIGNED !-----------" << std::endl;
+        try{
+            ayoub.executeForm(Shrubbery);
+        }
+        catch(std::exception& e)
+        {
+            std::cout << "Expected Error: " << e.what() << std::endl;
+        }
 
-    std::cout << "\n========== SIGN & EXECUTE (SUCCESS) ==========" << std::endl;
-    boss.signForm(shrub);
-    boss.executeForm(shrub);
+        std::cout << "-------SIGN && EXCUTE (SUCCESS)-----------"<<std::endl;
+        try{
+            ayoub.signForm(Shrubbery);
+            ayoub.executeForm(Shrubbery);
+        }
+        catch(std::exception& e)
+        {
+            std::cout<< "unexpected Error: " << e.what()<<std::endl;
+        }
 
-    std::cout << "\n========== GRADE TOO LOW ==========" << std::endl;
-    low.signForm(robo);
-    low.executeForm(robo);
+        std::cout<< "-------------Grade TOO low-----------------------"<<std::endl;
+        try{
+            low.signForm(Robo);
+            low.executeForm(Robo);
+        }
+        catch(std::exception& e)
+        {
+            std::cout<<"Expected Error: " <<e.what() << std::endl;
+        }
 
-    std::cout << "\n========== SIGN OK / EXEC FAIL ==========" << std::endl;
-    boss.signForm(robo);
-    mid.executeForm(robo);
-
-    std::cout << "\n========== FULL SUCCESS ==========" << std::endl;
-    boss.executeForm(robo);
-    boss.signForm(pardon);
-    boss.executeForm(pardon);
-
+        std::cout<<"----------- SIGN OK / EXEC FAIL ! --------------"<<std::endl;
+        try{
+            ayoub.signForm(Robo);
+            ayoakouh.executeForm(Robo);
+        }
+        catch (std::exception& e)
+        {
+            std::cout<<"Excepcted Error: " << e.what() <<std::endl;
+        }
+        std::cout << "--------------FULL SUCCESS-----------------" <<std::endl;
+        try {
+            ayoub.signForm(Robo);
+            ayoub.executeForm(Robo);
+            ayoub.signForm(Pardon);
+            ayoub.executeForm(Pardon);
+        }
+        catch(std::exception& e){
+            std::cout << " Unexpected Error: " << e.what() << std::endl;
+        }
     }
-    catch (std::exception& e)
-    {
-        std::cout << "Exption: " << e.what() << std::endl;
+    catch(std::exception& e){
+        std::cout << " Unexpected Error: " << e.what() << std::endl;
     }
-    std::cout << "\n========== END TEST ==========" << std::endl;
-    return 0;
-}
-
+        std::cout<< "------------------END TEST-------------------" <<std::endl;
+        return 0;
+}   

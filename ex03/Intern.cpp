@@ -47,9 +47,9 @@ AForm* Intern::makeForm(const std::string name, const std::string target)
     switch (helper)
     {
         case 0:
-            return new RobotomyRequestForm(target);
-        case 1:
             return new PresidentialPardonForm(target);
+        case 1:
+            return new RobotomyRequestForm(target);
         case 2:
             return new ShrubberyCreationForm(target);
         default:

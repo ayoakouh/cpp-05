@@ -37,11 +37,9 @@ void RobotomyRequestForm::Execute(const Bureaucrat& executor) const
         throw NotSignedException();
     if(executor.getGrade() > getGTexe())
         throw GradeTooLowException();
-    // else
-    // {
-        if(rand() % 2 == 0)
-            std::cout<< target << " was robotomized successfully\n";
-        else
-            std::cout << "the robot has been failed";
-    // }
+    if(rand() % 2 == 0)
+        std::cout<< target << " was robotomized successfully\n";
+    else
+        std::cout << "the robot has been failed\n";
+
 }

@@ -42,6 +42,6 @@ void RobotomyRequestForm::Execute(const Bureaucrat& executor) const
         if(rand() % 2 == 0)
             std::cout<< target << " was robotomized successfully\n";
         else
-            std::cout << "the robot has been failed";
+            std::cout << "the robot has been failed"<<std::endl;
     // }
 }
